@@ -82,8 +82,8 @@ Update `src/main/resources/application.properties` if your local MySQL credentia
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/items?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=toor
+spring.datasource.username=username
+spring.datasource.password={db_password}
 fakestore.api.base-url=https://fakestoreapi.com
 ```
 

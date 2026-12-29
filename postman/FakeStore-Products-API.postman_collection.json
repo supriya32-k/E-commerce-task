@@ -1,0 +1,227 @@
+{
+  "info": {
+    "name": "FakeStore Products Spring Boot API",
+    "description": "Postman collection for testing Product CRUD, FakeStore API integration, pagination, search, category filtering, validation, and GlobalExceptionHandler error responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "FakeStore Integration",
+      "item": [
+        {
+          "name": "Sync All FakeStore Products to DB",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/products/sync"
+          }
+        },
+        {
+          "name": "Get Live FakeStore Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/fakestore"
+          }
+        },
+        {
+          "name": "Get Live FakeStore Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/fakestore/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product CRUD",
+      "item": [
+        {
+          "name": "Create Product (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops\",\n  \"price\": 109.95,\n  \"description\": \"Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve.\",\n  \"category\": \"men's clothing\",\n  \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png\",\n  \"rating\": {\n    \"rate\": 3.9,\n    \"count\": 120\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Get All Products (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Get Product By ID (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Update Product By ID (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Fjallraven Backpack - Updated Edition\",\n  \"price\": 119.95,\n  \"description\": \"Updated waterproof backpack with padded sleeve for 15 inch laptops.\",\n  \"category\": \"men's clothing\",\n  \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png\",\n  \"rating\": {\n    \"rate\": 4.5,\n    \"count\": 150\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Delete Product By ID (200 OK)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagination & Search",
+      "item": [
+        {
+          "name": "Get Products Paginated (page=0, size=5, sortBy=price, desc)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/pagination?page=0&size=5&sortBy=price&direction=desc"
+          }
+        },
+        {
+          "name": "Search By Exact Title",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/search?title=Mens Cotton Jacket"
+          }
+        },
+        {
+          "name": "Search By Title Contains",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/search/contains?title=jacket"
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/categories"
+          }
+        },
+        {
+          "name": "Get Products By Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/category/electronics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error & Validation Tests",
+      "item": [
+        {
+          "name": "Create Invalid Product (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"price\": -10,\n  \"description\": \"\",\n  \"category\": \"\",\n  \"image\": \"not-a-url\",\n  \"rating\": {\n    \"rate\": 6.5,\n    \"count\": -1\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Get Nonexistent Product (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/99999"
+          }
+        },
+        {
+          "name": "Update Nonexistent Product (404 Not Found)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sample Product\",\n  \"price\": 25.0,\n  \"description\": \"Sample description\",\n  \"category\": \"electronics\",\n  \"image\": \"https://fakestoreapi.com/img/sample.png\",\n  \"rating\": {\n    \"rate\": 4.0,\n    \"count\": 10\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products/99999"
+          }
+        },
+        {
+          "name": "Delete Nonexistent Product (404 Not Found)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/products/99999"
+          }
+        },
+        {
+          "name": "Invalid Path Variable Type (400 Bad Request)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/abc"
+          }
+        },
+        {
+          "name": "Invalid Pagination Parameters (400 Bad Request)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/pagination?page=-1&size=0"
+          }
+        }
+      ]
+    }
+  ]
+}
